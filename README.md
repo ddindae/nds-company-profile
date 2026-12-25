@@ -19,3 +19,36 @@ Aplikasi web *Full-Stack* berbasis **Laravel 11** yang dikembangkan sebagai stud
    ```bash
    git clone [https://github.com/ddindae/nds-company-profile.git](https://github.com/ddindae/nds-company-profile.git)
    cd nds-company-profile
+     ``` 
+2. **Install Dependensi PHP & JavaScript:** 
+   ```bash 
+   composer install 
+   npm install && npm run build 
+   ``` 
+3. **Salin File Konfigurasi Environment:** 
+   ```bash 
+   cp .env.example .env 
+   php artisan key:generate 
+   ``` 
+4. **Konfigurasi Database:** 
+   Buat database MySQL kosong bernama `db_nds_profile`, lalu sesuaikan parameter `DB_DATABASE`, 
+`DB_USERNAME`, dan `DB_PASSWORD` di dalam file `.env`. 
+5. **Jalankan Migrasi & Database Seeder:** 
+   Perintah ini akan membangun seluruh tabel sekaligus menyuntikkan data awal perusahaan dan akun 
+Super Admin: 
+   ```bash 
+   php artisan migrate:fresh --seed 
+   ``` 
+6. **Hubungkan Storage Publik:** 
+   ```bash 
+   php artisan storage:link 
+   ``` 
+7. **Jalankan Server Lokal:** 
+   ```bash 
+   php artisan serve 
+   ``` 
+   Akses aplikasi di browser melalui URL: `http://localhost:8000` 
+ --- 
+ 
+## 🔑 Kredensial Default Administrator - **Email:** `admin@nusantaradigital.co.id` - **Password:** `AdminNDS2026!` - **URL Login Admin:** `http://localhost:8000/login` 
+ --- 
